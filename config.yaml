@@ -3,7 +3,7 @@
 model:
   path: "models/best_re_final.pt"   # duong dan model detect head da train san
   head_class_id: 0                # class id cua "head" trong model
-  conf_threshold: 0.5
+  conf_threshold: 0.45
   device: "0"                   # "cpu" hoac "0" (GPU index) - may nay co GPU NVIDIA GTX 1660 Ti, dung "0"
 
 cameras:
