@@ -1,0 +1,44 @@
+# Cau hinh chuong trinh tao dataset YOLO tu camera IP
+
+model:
+  path: "models/best_re_final.pt"   # duong dan model detect head da train san
+  head_class_id: 0                # class id cua "head" trong model
+  conf_threshold: 0.5
+  device: "0"                   # "cpu" hoac "0" (GPU index) - may nay co GPU NVIDIA GTX 1660 Ti, dung "0"
+
+cameras:
+  - name: "cam1"
+    url: "rtsp://admin:Admin@123@222.253.41.56:554/cam/realmonitor?channel=1&subtype=0"
+  - name: "cam2"
+    url: "rtsp://admin:HD@13579@@iottelecom.vncctv.info:554/Streaming/Channels/101"
+
+capture:
+  interval_sec: 5           # khoang cach giua 2 lan lay frame / camera (giay)
+  reconnect_delay_sec: 5    # cho bao lau truoc khi thu ket noi lai camera
+  read_fail_log_every: 20   # log loi doc frame moi N lan fail lien tiep
+
+local_images:
+  source_dir: "raw_images"                  # thu muc chua anh co san (jpg/png) can gan nhan
+  processed_dir: "raw_images_processed"     # anh da xu ly xong duoc chuyen vao day (giu nguyen cau truc thu muc con)
+  recursive: true                           # co quet ca thu muc con trong source_dir hay khong
+  save_empty_detections: true               # true = van luu ca anh khong phat hien duoc head (label rong)
+                                             #        de gan nhan tay bang keo-tha trong review_gui.py
+
+output:
+  dataset_dir: "dataset"
+  image_ext: ".jpg"
+  jpeg_quality: 100
+  save_only_if_detection: true   # chi ap dung cho luong RTSP (capture_main.py): chi luu frame neu phat hien duoc head
+
+bbox_expansion:
+  # upper_body_box duoc suy ra tu head_box:
+  #   width_upper  = width_scale  * width_head
+  #   height_upper = height_scale * height_head
+  #   box moi neo tu dinh dau (top cua head box) mo rong xuong duoi,
+  #   giu nguyen tam ngang (center_x) cua head box
+  width_scale: 3.0
+  height_scale: 4.0
+  clip_to_frame: true
+
+classes:
+  - upper_body

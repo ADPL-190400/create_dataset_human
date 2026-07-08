@@ -1,0 +1,5 @@
+path: D:\GET_DATASET_\dataset
+train: images
+val: images
+names:
+  0: upper_body
